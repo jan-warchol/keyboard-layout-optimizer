@@ -25,12 +25,11 @@
         "categories": ["modifier"]
       },
       {
-        "code": 52030,
-        "baseCode": 44,
-        "label": {"hint": "Layer #3/", "base": "Space"},
+        "code": 17453,
+        "label": {"hint": "ShiftTo", "base": "#3"},
         "target": 3,
-        "rangeStart": 51218,
-        "categories": ["layer", "dualuse"]
+        "rangeStart": 17450,
+        "categories": ["layer", "shifttolayer"]
       },
       {
         "code": 65535,
@@ -56,14 +55,7 @@
         "location": "left",
         "categories": ["modifier"]
       },
-      {
-        "code": 49725,
-        "baseCode": 44,
-        "label": {"hint": "Alt/", "base": "Space"},
-        "modifier": "Alt",
-        "rangeStart": 49169,
-        "categories": ["modifier", "dualuse", "alt"]
-      },
+      {"code": 44, "label": {"base": "Space"}},
       {
         "code": 49977,
         "baseCode": 40,
@@ -77,14 +69,7 @@
       {"code": 12, "label": {"base": "i", "shifted": "I"}},
       {"code": 18, "label": {"base": "o", "shifted": "O"}},
       {"code": 5, "label": {"base": "b", "shifted": "B"}},
-      {
-        "code": 49982,
-        "baseCode": 45,
-        "label": {"hint": "Super/", "base": "-"},
-        "modifier": "Super",
-        "rangeStart": 49169,
-        "categories": ["modifier", "dualuse", "gui"]
-      },
+      {"code": 45, "label": {"base": "-", "shifted": "_"}},
       {
         "code": 225,
         "label": {"base": "Shift"},
@@ -108,12 +93,10 @@
         "categories": ["modifier"]
       },
       {
-        "code": 52798,
-        "baseCode": 44,
-        "label": {"hint": "Layer #6/", "base": "Space"},
-        "target": 6,
-        "rangeStart": 51218,
-        "categories": ["layer", "dualuse"]
+        "code": 228,
+        "label": {"base": {"full": "Control", "1u": "Ctrl"}},
+        "location": "right",
+        "categories": ["modifier"]
       },
       {"code": 42, "label": {"base": {"full": "Backspace", "1u": "Bksp"}}},
       {"code": 28, "label": {"base": "y", "shifted": "Y"}},
@@ -127,7 +110,14 @@
         "location": "right",
         "categories": ["modifier"]
       },
-      {"code": 49, "label": {"base": "\\", "shifted": "|"}},
+      {
+        "code": 49218,
+        "baseCode": 49,
+        "label": {"hint": "Control/", "base": "\\"},
+        "modifier": "Control",
+        "rangeStart": 49169,
+        "categories": ["modifier", "dualuse", "ctrl"]
+      },
       {"code": 29, "label": {"base": "z", "shifted": "Z"}},
       {"code": 27, "label": {"base": "x", "shifted": "X"}},
       {"code": 25, "label": {"base": "v", "shifted": "V"}},
@@ -151,10 +141,9 @@
         "baseCode": 224
       },
       {
-        "code": 228,
-        "label": {"base": {"full": "Control", "1u": "Ctrl"}},
-        "location": "right",
-        "categories": ["modifier"]
+        "code": 0,
+        "label": {"base": {"full": "Blocked", "1u": "Blkd"}},
+        "categories": ["blanks"]
       },
       {
         "code": 17452,
@@ -412,42 +401,30 @@
         "rangeStart": 17408,
         "categories": ["layer", "locktolayer"]
       },
-      {"code": 63, "label": {"base": "F6"}},
-      {"code": 64, "label": {"base": "F7"}},
-      {"code": 65, "label": {"base": "F8"}},
-      {"code": 66, "label": {"base": "F9"}},
-      {"code": 67, "label": {"base": "F10"}},
+      {
+        "code": 0,
+        "label": {"base": {"full": "Blocked", "1u": "Blkd"}},
+        "categories": ["blanks"]
+      },
+      {
+        "code": 0,
+        "label": {"base": {"full": "Blocked", "1u": "Blkd"}},
+        "categories": ["blanks"]
+      },
+      {"code": 55, "label": {"base": ".", "shifted": ">"}},
+      {"code": 45, "label": {"base": "-", "shifted": "_"}},
+      {"code": 54, "label": {"base": ",", "shifted": "<"}},
+      {
+        "code": 0,
+        "label": {"base": {"full": "Blocked", "1u": "Blkd"}},
+        "categories": ["blanks"]
+      },
+      {"code": 69, "label": {"base": "F12"}},
       {"code": 68, "label": {"base": "F11"}},
-      {
-        "code": 65535,
-        "label": {"base": {"full": "Transparent", "1u": " "}},
-        "categories": ["blanks"]
-      },
-      {
-        "code": 65535,
-        "label": {"base": {"full": "Transparent", "1u": " "}},
-        "categories": ["blanks"]
-      },
-      {
-        "code": 65535,
-        "label": {"base": {"full": "Transparent", "1u": " "}},
-        "categories": ["blanks"]
-      },
-      {
-        "code": 65535,
-        "label": {"base": {"full": "Transparent", "1u": " "}},
-        "categories": ["blanks"]
-      },
-      {
-        "code": 65535,
-        "label": {"base": {"full": "Transparent", "1u": " "}},
-        "categories": ["blanks"]
-      },
-      {
-        "code": 65535,
-        "label": {"base": {"full": "Transparent", "1u": " "}},
-        "categories": ["blanks"]
-      },
+      {"code": 67, "label": {"base": "F10"}},
+      {"code": 66, "label": {"base": "F9"}},
+      {"code": 65, "label": {"base": "F8"}},
+      {"code": 64, "label": {"base": "F7"}},
       {
         "code": 2091,
         "label": {"hint": {"full": "Shift+", "1u": "S+"}, "base": "Tab"},
@@ -465,34 +442,12 @@
         "categories": ["blanks"]
       },
       {"code": 43, "label": {"base": "Tab"}},
-      {"code": 18658, "label": {"base": "Mute"}, "categories": ["consumer"]},
-      {
-        "code": 18614,
-        "label": {"base": {"full": "Previous track", "1u": "⏮"}},
-        "categories": ["consumer"]
-      },
-      {
-        "code": 18665,
-        "label": {
-          "hint": {"full": "Volume", "1u": "Vol."},
-          "base": {"full": "Up", "1u": "🔊"}
-        },
-        "categories": ["consumer"]
-      },
-      {
-        "code": 18666,
-        "label": {
-          "hint": {"full": "Volume", "1u": "Vol."},
-          "base": {"full": "Down", "1u": "🔉"}
-        },
-        "categories": ["consumer"]
-      },
-      {
-        "code": 18613,
-        "label": {"base": {"full": "Next track", "1u": "⏭"}},
-        "categories": ["consumer"]
-      },
-      {"code": 43, "label": {"base": "Tab"}},
+      {"code": 31, "label": {"base": "2", "shifted": "@"}},
+      {"code": 32, "label": {"base": "3", "shifted": "#"}},
+      {"code": 33, "label": {"base": "4", "shifted": "$"}},
+      {"code": 34, "label": {"base": "5", "shifted": "%"}},
+      {"code": 35, "label": {"base": "6", "shifted": "^"}},
+      {"code": 36, "label": {"base": "7", "shifted": "&"}},
       {
         "code": 65535,
         "label": {"base": {"full": "Transparent", "1u": " "}},
@@ -539,24 +494,12 @@
         "categories": ["blanks"]
       },
       {"code": 41, "label": {"base": "Esc"}},
-      {
-        "code": 17415,
-        "label": {"hint": "LockTo", "base": "#7"},
-        "target": 7,
-        "rangeStart": 17408,
-        "categories": ["layer", "locktolayer"]
-      },
+      {"code": 30, "label": {"base": "1", "shifted": "!"}},
       {"code": 80, "label": {"base": {"full": "Left Arrow", "1u": "←"}}},
       {"code": 82, "label": {"base": {"full": "Up Arrow", "1u": "↑"}}},
       {"code": 81, "label": {"base": {"full": "Down Arrow", "1u": "↓"}}},
       {"code": 79, "label": {"base": {"full": "Right Arrow", "1u": "→"}}},
-      {
-        "code": 17409,
-        "label": {"hint": "LockTo", "base": "#1"},
-        "target": 1,
-        "rangeStart": 17408,
-        "categories": ["layer", "locktolayer"]
-      },
+      {"code": 37, "label": {"base": "8", "shifted": "*"}},
       {
         "code": 18637,
         "label": {"base": {"full": "Play / pause", "1u": "⏯"}},
@@ -597,18 +540,12 @@
         "label": {"base": {"full": "Transparent", "1u": " "}},
         "categories": ["blanks"]
       },
-      {
-        "code": 17408,
-        "label": {"hint": "LockTo", "base": "#0"},
-        "target": 0,
-        "rangeStart": 17408,
-        "categories": ["layer", "locktolayer"]
-      },
+      {"code": 39, "label": {"base": "0", "shifted": ")"}},
       {"code": 74, "label": {"base": "Home"}},
       {"code": 75, "label": {"base": {"full": "Page Up", "1u": "PgUp"}}},
       {"code": 78, "label": {"base": {"full": "Page Down", "1u": "PgDn"}}},
       {"code": 77, "label": {"base": "End"}},
-      {"code": 69, "label": {"base": "F12"}}
+      {"code": 38, "label": {"base": "9", "shifted": "("}}
     ],
     [
       {
@@ -975,11 +912,9 @@
       {"code": 44, "label": {"base": "Space"}},
       {"code": 76, "label": {"base": {"full": "Delete", "1u": "Del"}}},
       {
-        "code": 17409,
-        "label": {"hint": "LockTo", "base": "#1"},
-        "target": 1,
-        "rangeStart": 17408,
-        "categories": ["layer", "locktolayer"]
+        "code": 0,
+        "label": {"base": {"full": "Blocked", "1u": "Blkd"}},
+        "categories": ["blanks"]
       },
       {"code": 80, "label": {"base": {"full": "Left Arrow", "1u": "←"}}},
       {"code": 82, "label": {"base": {"full": "Up Arrow", "1u": "↑"}}},
@@ -1039,7 +974,12 @@
       {"code": 18, "label": {"base": "o", "shifted": "O"}},
       {"code": 5, "label": {"base": "b", "shifted": "B"}},
       {"code": 45, "label": {"base": "-", "shifted": "_"}},
-      {"code": 68, "label": {"base": "F11"}},
+      {
+        "code": 225,
+        "label": {"base": "Shift"},
+        "location": "left",
+        "categories": ["modifier"]
+      },
       {
         "code": 65535,
         "label": {"base": {"full": "Transparent", "1u": " "}},
@@ -1088,7 +1028,12 @@
       {"code": 15, "label": {"base": "l", "shifted": "L"}},
       {"code": 11, "label": {"base": "h", "shifted": "H"}},
       {"code": 51, "label": {"base": ";", "shifted": ":"}},
-      {"code": 69, "label": {"base": "F12"}},
+      {
+        "code": 224,
+        "label": {"base": {"full": "Control", "1u": "Ctrl"}},
+        "location": "left",
+        "categories": ["modifier"]
+      },
       {
         "code": 65535,
         "label": {"base": {"full": "Transparent", "1u": " "}},
@@ -1894,7 +1839,7 @@
   "deviceConfiguration": {
     "escape_oneshot.cancel_key": "41",
     "idleleds.time_limit": "900",
-    "keymap.custom": "65535 30 31 32 33 34 17412 226 52030 65535 35 36 37 38 39 76 53 20 26 7 9 54 43 224 49725 49977 55 24 12 18 5 49982 225 4 22 8 23 0 41 227 52798 42 28 17 21 15 11 229 49 29 27 25 6 5 17452 4832 228 17452 19 16 14 13 10 49225 65535 65535 65535 65535 65535 65535 17408 65535 44 76 30 31 32 33 34 46 65535 65535 65535 65535 65535 65535 65535 65535 229 40 55 24 12 18 5 45 65535 65535 65535 65535 65535 65535 65535 65535 228 42 28 17 21 15 11 51 65535 65535 65535 65535 65535 65535 65535 65535 27 29 19 16 14 13 10 56 76 58 59 60 61 62 65535 65535 65535 17412 63 64 65 66 67 68 65535 65535 65535 65535 65535 65535 2091 65535 65535 43 18658 18614 18665 18666 18613 43 65535 65535 65535 65535 65535 65535 65535 65535 65535 41 17415 80 82 81 79 17409 18637 2077 43 44 40 517 65535 65535 65535 65535 17408 74 75 78 77 69 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2101 2078 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2099 1042 46 2094 65535 1028 1046 1032 1032 65535 65535 65535 65535 65535 1041 2087 2086 1039 52 65535 65535 1053 1051 65535 1030 65535 65535 65535 65535 65535 65535 48 47 51 2100 65535 65535 65535 65535 65535 65535 65535 17408 65535 44 76 17409 80 82 81 79 46 65535 65535 65535 65535 65535 65535 65535 65535 229 40 55 24 12 18 5 45 68 65535 65535 65535 65535 65535 65535 65535 228 42 28 17 21 15 11 51 69 65535 65535 65535 65535 65535 65535 65535 230 17455 19 16 14 13 10 56 65535 65535 65535 65535 65535 65535 17408 65535 50749 41 68 74 75 78 77 69 65535 4 8 22 6 27 65535 65535 65535 43 54 9 7 26 20 53 65535 65535 17 18 15 29 65535 65535 65535 42 48 49704 49689 52776 52758 52806 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 47 6 25 27 50734 50754 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 36 37 38 39 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 33 34 35 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 30 31 32 65535 65535 65535 65535 65535 65535 65535 65535 65535 17408 65535 49725 227 9 10 16 19 5 45 65535 65535 65535 65535 65535 65535 65535 65535 49469 40 24 7 12 18 15 21 65535 65535 65535 65535 65535 65535 65535 65535 17456 42 44 4 23 8 11 17 65535 65535 65535 65535 65535 65535 65535 65535 224 65535 6 22 26 28 29 14",
+    "keymap.custom": "65535 30 31 32 33 34 17412 226 17453 65535 35 36 37 38 39 76 53 20 26 7 9 54 43 224 44 49977 55 24 12 18 5 45 225 4 22 8 23 0 41 227 228 42 28 17 21 15 11 229 49218 29 27 25 6 5 17452 4832 0 17452 19 16 14 13 10 49225 65535 65535 65535 65535 65535 65535 17408 65535 44 76 30 31 32 33 34 46 65535 65535 65535 65535 65535 65535 65535 65535 229 40 55 24 12 18 5 45 65535 65535 65535 65535 65535 65535 65535 65535 228 42 28 17 21 15 11 51 65535 65535 65535 65535 65535 65535 65535 65535 27 29 19 16 14 13 10 56 76 58 59 60 61 62 65535 65535 65535 17412 0 0 55 45 54 0 69 68 67 66 65 64 2091 65535 65535 43 31 32 33 34 35 36 65535 65535 65535 65535 65535 65535 65535 65535 65535 41 30 80 82 81 79 37 18637 2077 43 44 40 517 65535 65535 65535 65535 39 74 75 78 77 38 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2101 2078 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2099 1042 46 2094 65535 1028 1046 1032 1032 65535 65535 65535 65535 65535 1041 2087 2086 1039 52 65535 65535 1053 1051 65535 1030 65535 65535 65535 65535 65535 65535 48 47 51 2100 65535 65535 65535 65535 65535 65535 65535 17408 65535 44 76 0 80 82 81 79 46 65535 65535 65535 65535 65535 65535 65535 65535 229 40 55 24 12 18 5 45 225 65535 65535 65535 65535 65535 65535 65535 228 42 28 17 21 15 11 51 224 65535 65535 65535 65535 65535 65535 65535 230 17455 19 16 14 13 10 56 65535 65535 65535 65535 65535 65535 17408 65535 50749 41 68 74 75 78 77 69 65535 4 8 22 6 27 65535 65535 65535 43 54 9 7 26 20 53 65535 65535 17 18 15 29 65535 65535 65535 42 48 49704 49689 52776 52758 52806 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 47 6 25 27 50734 50754 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 36 37 38 39 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 33 34 35 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 30 31 32 65535 65535 65535 65535 65535 65535 65535 65535 65535 17408 65535 49725 227 9 10 16 19 5 45 65535 65535 65535 65535 65535 65535 65535 65535 49469 40 24 7 12 18 15 21 65535 65535 65535 65535 65535 65535 65535 65535 17456 42 44 4 23 8 11 17 65535 65535 65535 65535 65535 65535 65535 65535 224 65535 6 22 26 28 29 14",
     "layernames": {
       "storageSize": 136,
       "names": ["base", "#1", "fun", "rAlt", "rHnd", "#5", "#6", "#7"]
