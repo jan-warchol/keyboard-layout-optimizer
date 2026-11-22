@@ -2064,71 +2064,48 @@
         ]
       },
       {
-        "code": 2080,
+        "code": 0,
         "label": {
-          "hint": {
-            "full": "",
-            "1u": ""
-          },
-          "base": "#"
+          "base": {
+            "full": "Blocked",
+            "1u": "XXX"
+          }
         },
         "categories": [
-          "with-modifiers",
-          "shift"
+          "blanks"
         ]
       },
       {
-        "code": 48,
+        "code": 53,
         "label": {
-          "base": "]"
+          "base": "`"
         }
       },
       {
-        "code": 14,
+        "code": 7,
         "label": {
-          "base": "k",
-          "shifted": "K"
+          "base": "d",
+          "shifted": "D"
         }
       },
       {
-        "code": 54,
+        "code": 45,
         "label": {
-          "base": ","
+          "base": "-"
         }
       },
       {
-        "code": 49166,
+        "code": 55,
         "label": {
-          "hint": "OneShot",
-          "base": "#5"
-        },
-        "target": 5,
-        "rangeStart": 49161,
-        "categories": [
-          "layer",
-          "oneshot"
-        ]
+          "base": "."
+        }
       },
       {
-        "code": 2085,
-        "label": {
-          "hint": {
-            "full": "",
-            "1u": ""
-          },
-          "base": "*"
-        },
-        "categories": [
-          "with-modifiers",
-          "shift"
-        ]
-      },
-      {
-        "code": 65535,
+        "code": 0,
         "label": {
           "base": {
-            "full": "Transparent",
-            "1u": " "
+            "full": "Blocked",
+            "1u": "XXX"
           }
         },
         "categories": [
@@ -2244,10 +2221,29 @@
         ]
       },
       {
-        "code": 24,
+        "code": 65535,
         "label": {
-          "base": "u",
-          "shifted": "U"
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 16,
+        "label": {
+          "base": "m",
+          "shifted": "M"
+        }
+      },
+      {
+        "code": 18,
+        "label": {
+          "base": "o",
+          "shifted": "O"
         }
       },
       {
@@ -2258,13 +2254,6 @@
         }
       },
       {
-        "code": 23,
-        "label": {
-          "base": "t",
-          "shifted": "T"
-        }
-      },
-      {
         "code": 17,
         "label": {
           "base": "n",
@@ -2272,17 +2261,17 @@
         }
       },
       {
-        "code": 22,
+        "code": 15,
         "label": {
-          "base": "s",
-          "shifted": "S"
+          "base": "l",
+          "shifted": "L"
         }
       },
       {
-        "code": 16,
+        "code": 10,
         "label": {
-          "base": "m",
-          "shifted": "M"
+          "base": "g",
+          "shifted": "G"
         }
       },
       {
@@ -2420,43 +2409,37 @@
         }
       },
       {
-        "code": 29,
+        "code": 22,
         "label": {
-          "base": "z",
-          "shifted": "Z"
+          "base": "s",
+          "shifted": "S"
         }
       },
       {
-        "code": 7,
+        "code": 23,
         "label": {
-          "base": "d",
-          "shifted": "D"
+          "base": "t",
+          "shifted": "T"
         }
       },
       {
-        "code": 6,
+        "code": 21,
         "label": {
-          "base": "c",
-          "shifted": "C"
+          "base": "r",
+          "shifted": "R"
         }
       },
       {
-        "code": 15,
+        "code": 49166,
         "label": {
-          "base": "l",
-          "shifted": "L"
-        }
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
+          "hint": "OneShot",
+          "base": "#5"
         },
+        "target": 5,
+        "rangeStart": 49161,
         "categories": [
-          "blanks"
+          "layer",
+          "oneshot"
         ]
       },
       {
@@ -2568,10 +2551,22 @@
         ]
       },
       {
-        "code": 18,
+        "code": 65535,
         "label": {
-          "base": "o",
-          "shifted": "O"
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 26,
+        "label": {
+          "base": "w",
+          "shifted": "W"
         }
       },
       {
@@ -2582,6 +2577,13 @@
         }
       },
       {
+        "code": 29,
+        "label": {
+          "base": "z",
+          "shifted": "Z"
+        }
+      },
+      {
         "code": 11,
         "label": {
           "base": "h",
@@ -2589,17 +2591,10 @@
         }
       },
       {
-        "code": 10,
+        "code": 6,
         "label": {
-          "base": "g",
-          "shifted": "G"
-        }
-      },
-      {
-        "code": 21,
-        "label": {
-          "base": "r",
-          "shifted": "R"
+          "base": "c",
+          "shifted": "C"
         }
       },
       {
@@ -2731,47 +2726,43 @@
         ]
       },
       {
-        "code": 2082,
+        "code": 0,
         "label": {
-          "hint": {
-            "full": "",
-            "1u": ""
-          },
-          "base": "%"
+          "base": {
+            "full": "Blocked",
+            "1u": "XXX"
+          }
         },
         "categories": [
-          "with-modifiers",
-          "shift"
+          "blanks"
         ]
       },
       {
-        "code": 2083,
+        "code": 0,
         "label": {
-          "hint": {
-            "full": "",
-            "1u": ""
-          },
-          "base": "^"
+          "base": {
+            "full": "Blocked",
+            "1u": "XXX"
+          }
         },
         "categories": [
-          "with-modifiers",
-          "shift"
+          "blanks"
         ]
       },
       {
-        "code": 46,
+        "code": 51,
         "label": {
-          "base": "="
+          "base": ";"
         }
       },
       {
-        "code": 2078,
+        "code": 2084,
         "label": {
           "hint": {
             "full": "",
             "1u": ""
           },
-          "base": "!"
+          "base": "&"
         },
         "categories": [
           "with-modifiers",
@@ -2793,25 +2784,11 @@
         ]
       },
       {
-        "code": 2084,
-        "label": {
-          "hint": {
-            "full": "",
-            "1u": ""
-          },
-          "base": "&"
-        },
-        "categories": [
-          "with-modifiers",
-          "shift"
-        ]
-      },
-      {
-        "code": 65535,
+        "code": 0,
         "label": {
           "base": {
-            "full": "Transparent",
-            "1u": " "
+            "full": "Blocked",
+            "1u": "XXX"
           }
         },
         "categories": [
@@ -2927,18 +2904,22 @@
         ]
       },
       {
-        "code": 2079,
+        "code": 65535,
         "label": {
-          "hint": {
-            "full": "",
-            "1u": ""
-          },
-          "base": "@"
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
         },
         "categories": [
-          "with-modifiers",
-          "shift"
+          "blanks"
         ]
+      },
+      {
+        "code": 48,
+        "label": {
+          "base": "]"
+        }
       },
       {
         "code": 52,
@@ -2947,17 +2928,17 @@
         }
       },
       {
-        "code": 27,
+        "code": 14,
         "label": {
-          "base": "x",
-          "shifted": "X"
+          "base": "k",
+          "shifted": "K"
         }
       },
       {
-        "code": 20,
+        "code": 9,
         "label": {
-          "base": "q",
-          "shifted": "Q"
+          "base": "f",
+          "shifted": "F"
         }
       },
       {
@@ -2968,9 +2949,10 @@
         }
       },
       {
-        "code": 53,
+        "code": 20,
         "label": {
-          "base": "`"
+          "base": "q",
+          "shifted": "Q"
         }
       },
       {
@@ -3094,17 +3076,164 @@
         ]
       },
       {
-        "code": 55,
+        "code": 47,
         "label": {
-          "base": "."
+          "base": "["
         }
       },
       {
-        "code": 28,
+        "code": 24,
         "label": {
-          "base": "y",
-          "shifted": "Y"
+          "base": "u",
+          "shifted": "U"
         }
+      },
+      {
+        "code": 13,
+        "label": {
+          "base": "j",
+          "shifted": "J"
+        }
+      },
+      {
+        "code": 46,
+        "label": {
+          "base": "="
+        }
+      },
+      {
+        "code": 5,
+        "label": {
+          "base": "b",
+          "shifted": "B"
+        }
+      },
+      {
+        "code": 27,
+        "label": {
+          "base": "x",
+          "shifted": "X"
+        }
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
       },
       {
         "code": 2086,
@@ -3121,166 +3250,20 @@
         ]
       },
       {
-        "code": 9,
+        "code": 28,
         "label": {
-          "base": "f",
-          "shifted": "F"
+          "base": "y",
+          "shifted": "Y"
         }
       },
       {
-        "code": 26,
-        "label": {
-          "base": "w",
-          "shifted": "W"
-        }
-      },
-      {
-        "code": 13,
-        "label": {
-          "base": "j",
-          "shifted": "J"
-        }
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 51,
-        "label": {
-          "base": ";"
-        }
-      },
-      {
-        "code": 45,
-        "label": {
-          "base": "-"
-        }
-      },
-      {
-        "code": 2081,
+        "code": 2083,
         "label": {
           "hint": {
             "full": "",
             "1u": ""
           },
-          "base": "$"
+          "base": "^"
         },
         "categories": [
           "with-modifiers",
@@ -3288,16 +3271,21 @@
         ]
       },
       {
-        "code": 47,
+        "code": 0,
         "label": {
-          "base": "["
-        }
+          "base": {
+            "full": "Blocked",
+            "1u": "XXX"
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
       },
       {
-        "code": 5,
+        "code": 54,
         "label": {
-          "base": "b",
-          "shifted": "B"
+          "base": ","
         }
       },
       {
@@ -3633,6 +3621,20 @@
         ]
       },
       {
+        "code": 1042,
+        "label": {
+          "hint": {
+            "full": "AltGr+",
+            "1u": "AGr+"
+          },
+          "base": "o"
+        },
+        "categories": [
+          "with-modifiers",
+          "altgr"
+        ]
+      },
+      {
         "code": 65535,
         "label": {
           "base": {
@@ -3642,20 +3644,6 @@
         },
         "categories": [
           "blanks"
-        ]
-      },
-      {
-        "code": 1051,
-        "label": {
-          "hint": {
-            "full": "AltGr+",
-            "1u": "AGr+"
-          },
-          "base": "x"
-        },
-        "categories": [
-          "with-modifiers",
-          "altgr"
         ]
       },
       {
@@ -3673,13 +3661,13 @@
         ]
       },
       {
-        "code": 1046,
+        "code": 1039,
         "label": {
           "hint": {
             "full": "AltGr+",
             "1u": "AGr+"
           },
-          "base": "s"
+          "base": "l"
         },
         "categories": [
           "with-modifiers",
@@ -3845,6 +3833,204 @@
         ]
       },
       {
+        "code": 1046,
+        "label": {
+          "hint": {
+            "full": "AltGr+",
+            "1u": "AGr+"
+          },
+          "base": "s"
+        },
+        "categories": [
+          "with-modifiers",
+          "altgr"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 1051,
+        "label": {
+          "hint": {
+            "full": "AltGr+",
+            "1u": "AGr+"
+          },
+          "base": "x"
+        },
+        "categories": [
+          "with-modifiers",
+          "altgr"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 65535,
+        "label": {
+          "base": {
+            "full": "Transparent",
+            "1u": " "
+          }
+        },
+        "categories": [
+          "blanks"
+        ]
+      },
+      {
+        "code": 1032,
+        "label": {
+          "hint": {
+            "full": "AltGr+",
+            "1u": "AGr+"
+          },
+          "base": "e"
+        },
+        "categories": [
+          "with-modifiers",
+          "altgr"
+        ]
+      },
+      {
         "code": 1053,
         "label": {
           "hint": {
@@ -3882,204 +4068,6 @@
         "categories": [
           "with-modifiers",
           "altgr"
-        ]
-      },
-      {
-        "code": 1039,
-        "label": {
-          "hint": {
-            "full": "AltGr+",
-            "1u": "AGr+"
-          },
-          "base": "l"
-        },
-        "categories": [
-          "with-modifiers",
-          "altgr"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 1042,
-        "label": {
-          "hint": {
-            "full": "AltGr+",
-            "1u": "AGr+"
-          },
-          "base": "o"
-        },
-        "categories": [
-          "with-modifiers",
-          "altgr"
-        ]
-      },
-      {
-        "code": 1032,
-        "label": {
-          "hint": {
-            "full": "AltGr+",
-            "1u": "AGr+"
-          },
-          "base": "e"
-        },
-        "categories": [
-          "with-modifiers",
-          "altgr"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
-        ]
-      },
-      {
-        "code": 65535,
-        "label": {
-          "base": {
-            "full": "Transparent",
-            "1u": " "
-          }
-        },
-        "categories": [
-          "blanks"
         ]
       },
       {
@@ -5399,7 +5387,7 @@
   "deviceConfiguration": {
     "escape_oneshot.cancel_key": "41",
     "idleleds.time_limit": "900",
-    "keymap.custom": "65535 30 31 32 33 34 17414 226 17451 65535 35 36 37 38 39 76 53 20 26 7 9 54 43 224 44 49977 55 24 12 18 5 45 225 4 22 8 23 0 41 227 228 42 28 17 21 15 11 229 49218 29 27 25 6 5 17452 4832 0 17452 19 16 14 13 10 49225 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2101 2078 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2099 1042 46 2094 65535 1028 1046 1032 1032 65535 65535 65535 65535 65535 1041 2087 2086 1039 52 65535 65535 1053 1051 65535 1030 65535 65535 65535 65535 65535 65535 48 47 51 2100 65535 76 58 59 60 61 62 65535 65535 65535 17414 0 0 55 45 54 0 69 68 67 66 65 64 2091 65535 65535 43 31 32 33 34 35 36 65535 65535 65535 65535 65535 65535 65535 65535 65535 41 30 80 82 81 79 37 18637 2077 43 44 40 517 65535 65535 65535 65535 39 74 75 78 77 38 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2080 48 14 54 49166 2085 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 24 12 23 17 22 16 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 19 4 29 7 6 15 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 18 8 11 10 21 56 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2082 2083 46 2078 2087 2084 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2079 52 27 20 25 53 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 55 28 2086 9 26 13 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 51 45 2081 47 5 49 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 1051 1041 1046 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 1028 1053 65535 1030 1039 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 1042 1032 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 17408 65535 44 76 0 80 82 81 79 46 65535 65535 65535 65535 65535 65535 65535 65535 229 40 55 24 12 18 5 45 225 65535 65535 65535 65535 65535 65535 65535 228 42 28 17 21 15 11 51 224 65535 65535 65535 65535 65535 65535 65535 230 17457 19 16 14 13 10 56 65535 65535 65535 65535 65535 65535 17408 65535 65535 41 68 74 75 78 77 69 65535 65535 65535 65535 65535 65535 65535 65535 65535 43 54 9 7 26 20 53 65535 65535 65535 65535 65535 65535 65535 65535 65535 42 48 23 8 22 4 50757 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 47 6 25 27 29 49730",
+    "keymap.custom": "65535 30 31 32 33 34 17414 226 17451 65535 35 36 37 38 39 76 53 20 26 7 9 54 43 224 44 49977 55 24 12 18 5 45 225 4 22 8 23 0 41 227 228 42 28 17 21 15 11 229 49218 29 27 25 6 5 17452 4832 0 17452 19 16 14 13 10 49225 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2101 2078 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2099 1042 46 2094 65535 1028 1046 1032 1032 65535 65535 65535 65535 65535 1041 2087 2086 1039 52 65535 65535 1053 1051 65535 1030 65535 65535 65535 65535 65535 65535 48 47 51 2100 65535 76 58 59 60 61 62 65535 65535 65535 17414 0 0 55 45 54 0 69 68 67 66 65 64 2091 65535 65535 43 31 32 33 34 35 36 65535 65535 65535 65535 65535 65535 65535 65535 65535 41 30 80 82 81 79 37 18637 2077 43 44 40 517 65535 65535 65535 65535 39 74 75 78 77 38 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 0 53 7 45 55 0 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 16 18 12 17 15 10 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 19 4 22 23 21 49166 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 26 8 29 11 6 56 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 0 0 51 2084 2087 0 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 48 52 14 9 25 20 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 47 24 13 46 5 27 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 2086 28 2083 0 54 49 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 1042 65535 1041 1039 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 1028 1046 65535 65535 1051 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 1032 1053 65535 1030 65535 65535 65535 65535 65535 65535 65535 17408 65535 44 76 0 80 82 81 79 46 65535 65535 65535 65535 65535 65535 65535 65535 229 40 55 24 12 18 5 45 225 65535 65535 65535 65535 65535 65535 65535 228 42 28 17 21 15 11 51 224 65535 65535 65535 65535 65535 65535 65535 230 17457 19 16 14 13 10 56 65535 65535 65535 65535 65535 65535 17408 65535 65535 41 68 74 75 78 77 69 65535 65535 65535 65535 65535 65535 65535 65535 65535 43 54 9 7 26 20 53 65535 65535 65535 65535 65535 65535 65535 65535 65535 42 48 23 8 22 4 50757 65535 65535 65535 65535 65535 65535 65535 65535 65535 65535 47 6 25 27 29 49730",
     "layernames": {
       "storageSize": 136,
       "names": [
