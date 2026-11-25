@@ -14,6 +14,27 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus  # noqa: E402
 
 TOP = 150
+# Polish letters merged into their base letters for the bigram matrix.
+FOLD = str.maketrans("ąćęłńóśźż", "acelnoszz")
+MATRIX_PUNCT_MIN = 0.003   # punctuation in the matrix: >0.3% of characters
+
+
+def matrix(uni, bi):
+    """Letter (+ frequent punctuation) bigram matrix, shares of all bigrams."""
+    tot1 = sum(uni.values())
+    u = collections.Counter()
+    for k, v in uni.items():
+        u[k.translate(FOLD)] += v
+    letters = [chr(c) for c in range(ord("a"), ord("z") + 1)]
+    punct = [k for k, v in u.most_common() if v / tot1 > MATRIX_PUNCT_MIN
+             and len(k) == 1 and not k.isalnum() and not k.isspace() and k != "⇥"]
+    keys = letters + punct
+    tot2 = sum(bi.values())
+    m = collections.Counter()
+    for k, v in bi.items():
+        m[k.translate(FOLD)] += v
+    return {"keys": keys, "share": [[m[a + b] / tot2 for b in keys] for a in keys],
+            "unigram": {k: u[k] / tot1 for k in keys}}
 
 
 def shortcuts():
@@ -60,6 +81,10 @@ def main():
                 comb[k] += v * weight[name]
                 parts[k][name] = v * weight[name]
         tot = sum(comb.values())
+        if n == 2:
+            report["matrix"] = matrix(comb1, comb)
+        if n == 1:
+            comb1 = comb
         report["combined"][n] = [
             [k, v / tot, {s: x / v for s, x in parts[k].items()}] for k, v in comb.most_common(TOP)]
         for name, g in srcs.items():
