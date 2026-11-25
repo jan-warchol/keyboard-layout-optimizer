@@ -20,6 +20,11 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
   on number row c5, 2.9 ms/char better). Base `· \` d - . ·` /
   `m o i n l g` / `p a s t r ℙ` / `w e z h c /`, details in
   docs/optimizer.md. Not typed yet.
+- **Current layout** (2026-11-25): the second test layout with the
+  user's hand edits (`w` to layer 2, `v` in its place; decision log),
+  `optimizer/layouts/2026-11-25-oneshot.json`, from
+  `Chrysalis_Keyboardio-Model-100_layout_2026-11-25_12-54-27.json`.
+  Typing runs: `--layout opt-2026-11-25`.
 - **Cost visualization** (asked 2026-11-22): https://claude.ai/artifact/VbeKkTnEtAXju5UxtdRp26
   (private), from `uv run optimizer/cost_view.py` → `analysis/cost-view.html`.
   Not reviewed by the user yet: next step 1.
@@ -84,7 +89,7 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
    predate the user's `( ) : ^` edits; letters are unchanged).
    The second test layout is in everyday use (3 typing runs, impressions
    in the decision log); keep collecting typing runs
-   (`python3 measure/measure.py type --layout opt-2026-11-22`).
+   (`python3 measure/measure.py type --layout opt-2026-11-25`).
 2. **Measurements still to do** (the user; pause keystats):
    `python3 measure/measure.py run --plan focus-12,focus-11,focus-10`
    (mixed: similar movements in a row tire the hand). Rounds 2-3 of

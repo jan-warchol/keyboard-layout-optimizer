@@ -410,3 +410,13 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
     still a learning stage.
   - `~` alone on a key is possible: the key sends Shift + `` ` ``. Then
     `` ` `` needs a key of its own (it is rare, 0.03%).
+- **2026-11-25, hand edits after 2-3 days of use** (user):
+  - `w` moved to layer 2 (r1c4): `w` + vowel bigrams were too
+    uncomfortable on r3c1; the new spot matches existing muscle memory.
+  - `v` took its place on r3c1: rare, usually followed by `e`, which is
+    the neighbouring key, a fairly comfortable pair.
+  - Knock-on moves on layer 2: `f` to r1c2, `q` to r1c5, `'` to r1c6.
+  - Model (fitted costs): the letter moves cost +2.5 ms/char (249.20 vs
+    246.72); it prices layer 2 as a held key and knows nothing of habit.
+  - Saved as `optimizer/layouts/2026-11-25-oneshot.json`, read from the
+    Chrysalis export of that day.
