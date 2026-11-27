@@ -455,3 +455,7 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
   (0.24%) at `x`'s position. The 2026-11-25 layout: 248.24 → 249.26 with
   the fix. Saved layouts keep the old `polish_map` field; exports send
   AltGr + the Latin key, so the keyboard was right all along.
+- **2026-11-27, first typing run on the thumb-ℙ layout** (user, run
+  `pl-thumb-2026-11-27`, 221 s, 51 Backspaces): more comfortable than the
+  2026-11-25 layout on the test text, by how much not yet clear; a step
+  in the right direction.

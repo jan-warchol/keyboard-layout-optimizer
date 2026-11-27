@@ -89,7 +89,7 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
    predate the user's `( ) : ^` edits; letters are unchanged).
    The second test layout is in everyday use (3 typing runs, impressions
    in the decision log); keep collecting typing runs
-   (`python3 measure/measure.py type --layout opt-2026-11-25`).
+   (`python3 measure/measure.py type --layout pl-thumb-2026-11-27`).
 2. **Measurements still to do** (the user; pause keystats):
    `python3 measure/measure.py run --plan focus-12,focus-11,focus-10`
    (mixed: similar movements in a row tire the hand). Rounds 2-3 of
