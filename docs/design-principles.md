@@ -420,3 +420,38 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
     246.72); it prices layer 2 as a held key and knows nothing of habit.
   - Saved as `optimizer/layouts/2026-11-25-oneshot.json`, read from the
     Chrysalis export of that day.
+- **2026-11-27, Polish one-shot key moved to the thumbs** (user, after
+  days of use): ℙ on the pinky (r2c6) clearly did not work. Now: tap the
+  layer-2 one-shot (OSL#4), then the Space thumb key, which is OSL#5 on
+  layer 2. Putting OSL#5 under the OSL#4 key itself failed: a double tap
+  of a one-shot layer key locks the layer. Polish capitals: Shift + OSL#4
+  pressed together, then Space-thumb, then the letter (fine, user).
+  Polish letters stay on their Latin keys. r2c6 is free for `g` or `l`. Model, thumb ℙ priced like Space, layer cost ignored:
+  `g` → r2c6 251.20; `l` → r2c6 252.25; `l` → r2c6 + `g` → r1c5 250.89,
+  all within model error. `l` on r2c6 collides with `ż` (layer 5, on
+  `x`'s key). `g`'s 3.3% is mostly the `g` git alias after Enter
+  (`\ng ` 1.8% of trigrams). Chrysalis file:
+  `Chrysalis_Keyboardio-Model-100_layout_2026-11-27_14-22-55.json`.
+- **2026-11-27, `l` to r2c6, `g` to r1c5** (user chose option C of the
+  entry above): `l` on the home row makes `ł` (frequent in Polish) much
+  easier.
+  - `ź` (AltGr+x, on r2c6 of the Polish layer, now `l`'s key) moved to
+    the ring home and bottom keys of the Polish layer (r2c4 and r3c4, both
+    for now: try which works). Rare (0.01%), the place hardly matters.
+  - `-` on r1c6 (the old `g` key; `-_` stays on r0c4 too): it sat on that
+    spot for years in the user's two-handed layout and worked well.
+    Hypothesis (user): `-` mostly follows Space, so the whole hand can
+    move to reach it. To check in the corpus (`␣-` vs letter + `-`) and
+    later measure.
+  - Hypothesis (user, to be measured): the pinky on the stretch home key
+    (r2c6) with other fingers costs about as little as the pinky on its
+    home key, unlike the index stretch column. The model charges
+    `lateral` (~167, carried over from index c1 + middle *(guess)*) for
+    r2c6 with the ring or middle. Without it: A (`g` on r2c6) 249.51,
+    C 248.48 ms/char.
+- **2026-11-27, ż / ź swap in the optimizer fixed:** `anneal.POLISH` had
+  ź on `z`'s key and ż on `x`'s; the Polish programmer layout (and the
+  keyboard) has AltGr+z = ż, AltGr+x = ź. Every earlier score priced ż
+  (0.24%) at `x`'s position. The 2026-11-25 layout: 248.24 → 249.26 with
+  the fix. Saved layouts keep the old `polish_map` field; exports send
+  AltGr + the Latin key, so the keyboard was right all along.

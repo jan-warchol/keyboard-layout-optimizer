@@ -108,6 +108,29 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
    to physical keys via the layout file (layer keys and one-shot send
    nothing; infer them from the next character).
 
+## Current layout (2026-11-27)
+
+`Chrysalis_Keyboardio-Model-100_layout_2026-11-27_14-22-55.json`
+(export from the keyboard): the 2026-11-25 layout with the Polish
+one-shot on the thumbs (OSL#4, then the Space thumb key = OSL#5 on layer
+2), `l` on r2c6, `g` on r1c5, `-_` on r1c6 (and r0c4), `ź` on r2c4 and
+r3c4 of the Polish layer. Reasons in the decision log. Not in
+`optimizer/layouts` format yet: the optimizer can't place ℙ on a thumb or
+a Polish letter off its Latin key (scored by a scratch script).
+
+- **Ideas (user, later):**
+  - Bigram matrix (corpus report) with Space and Enter as rows and
+    columns, to see e.g. how often `-` follows Space.
+  - Both right thumb keys pressed together (OSL#4 + Space) = Polish
+    one-shot regardless of the order they register. Now it works only if
+    OSL#4 registers first. Needs a combo with a very short wait (a few
+    tens of ms) after Space, else Space lag annoys. Check what the
+    Kaleidoscope firmware offers (Qukeys hold on Space delays it until
+    release, likely bad; a combo plugin with a timeout: unverified).
+- **Idea (user, later):** corpus statistics in two variants: Polish letters
+  merged with their Latin letters and counted separately (e.g. `ł` makes
+  `l` on the home row worth more than the merged count shows).
+
 ## Model gaps (to do; the user, 2026-11-22: "quite a few combinations
 ## we didn't account for")
 

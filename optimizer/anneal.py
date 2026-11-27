@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model import FIXED, GRID, PARAMS, PINNED_POS, PSEUDO, Slots  # noqa: E402
 
 CORPUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "analysis", "corpus")
-POLISH = dict(zip("ąćęłńóśźż", "acelnoszx"))
+POLISH = dict(zip("ąćęłńóśżź", "acelnoszx"))   # Polish programmer layout: AltGr+z = ż, AltGr+x = ź
 LETTERS = list("abcdefghijklmnopqrstuvwxyz") + list(POLISH)
 BASE_ONLY = {"z"}          # pinned to the base layer (design-principles.md)
 # Number-row keys too awkward for letters (design-principles.md, base layer):
