@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write an optimized layout into free layers of a Chrysalis export.
 
-  python3 optimizer/export_layout.py LAYOUT.json IN.json OUT.json [--base 3] [--replace]
+  python3 optimizer/export_layout.py LAYOUT.json IN.json OUT.json [--base 0] [--replace]
 
 --replace: the layers already hold a layout; rewrite only their grid keys
 and keep everything else on them (layer keys the user placed there).
@@ -59,7 +59,7 @@ def blank(code):
 
 def main():
     args = sys.argv[1:]
-    base = 3
+    base = 0
     if "--base" in args:
         i = args.index("--base")
         base = int(args[i + 1])

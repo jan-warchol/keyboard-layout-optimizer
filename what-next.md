@@ -123,6 +123,13 @@ a Polish letter off its Latin key (scored by a scratch script).
 layer 3: Play/pause on r0c1, `-_` only on r1c6 (off r0c4), `/` on r3c6
 without the layer-5 hold. Decision log.
 
+2026-12-10, layers reordered (decision log): 0 `one` (one-handed base,
+the default), 1 `one2`, 2 `onePL` (Polish one-shot), 3 `two` (two-hand
+base), 4 `rAlt`, 5 `fun`, 6-7 empty (old one-handed layout removed).
+Layer 0's left half is blank except the top inner key (LockTo#3), which
+toggles two-hand mode; on layer 3 that key and r0c0 toggle it back.
+`export_layout.py --replace` now defaults to `--base 0`.
+
 - **Ideas (user, later):**
   - Bigram matrix (corpus report) with Space and Enter as rows and
     columns, to see e.g. how often `-` follows Space.

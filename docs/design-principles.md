@@ -462,3 +462,13 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
 - **2026-12-10, minor hand edits** (user; reasons not recorded), on
   layer 3: Play/pause on r0c1 (was blocked); `-_` taken off r0c4 (stays
   on r1c6); `/` on r3c6 is a plain key (was `/` on tap, layer 5 on hold).
+- **2026-12-10, one-handed layout made the default layer** (user: no
+  switching to it every time). New order: 0 `one`, 1 `one2`, 2 `onePL`
+  (the one-handed layers next to each other), 3 `two` (two-hand base),
+  4 `rAlt`, 5 `fun`; the old one-handed layers 6-7 cleared. Layer 0's
+  left half is blank (user), except the top inner key: LockTo#3 toggles
+  two-hand mode (also r0c0 on layer 3). `rAlt` and `fun` must sit above
+  `two`: a full layer covers every layer below it. Side effect: `fun`
+  now also works from one-handed mode (right palm key), digits and arrows
+  included; before, the one-handed layer above it covered its right half
+  *(from the layer order, not checked on the keyboard)*.
