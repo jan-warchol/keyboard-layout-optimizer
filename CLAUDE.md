@@ -22,6 +22,8 @@ timed measurements on the real keyboard. Comfort first, speed second.
   `stats` prints a quick summary; `type --layout NAME` is a typing test
   (normal typing with Backspace, text `data/typing-test.txt`, raw key
   events + received characters → `data/measurements/typing.jsonl`).
+- `measure/chord.py` (`drill`, `type`, `report`): thumb-chord timing on
+  test layer 6 (`make_chord_layer.py`) → `data/measurements/chord.jsonl`.
 - `measure/make_measurement_layer.py`: builds the Chrysalis layout with the
   measurement layer.
 - `keymap/model100.json`: the keymap on the keyboard (Chrysalis export).

@@ -76,6 +76,42 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
     rated 2-3 (model: no term for it).
   - focus-13: index c1 + ring rated 3.5-5 in every row combination.
 
+## Thumb chords and one-shots (2026-12-10, newest)
+
+- One-shot keys can't stick any more (`oneshot.stickable_keys 0` on the
+  keyboard; decision log).
+- **Chord test, ready to run (the user):** layer 6 `chord` is on the
+  keyboard (uploaded over Focus; the left `5` key toggles it). Every key
+  there sends a plain code: thumbs, inner edge outward, Space / `q` (layer
+  key) / Shift / Ctrl, palm `j` (letters free on layer 0; F13-F24
+  triggered desktop shortcuts). `keymap/model100.json` doesn't have it
+  yet: export from Chrysalis to update it (chord.py rebuilds the layer
+  meanwhile). Runs:
+  `python3 measure/chord.py drill` (pairs: inner Space + layer key,
+  middle layer key + Shift, palm layer key + palm; blocks of 8 presses
+  of one pair and one letter, Enter starts a block, 3 rounds = 9 blocks;
+  random order confused the user),
+  `python3 measure/chord.py type` (`data/chord-test.txt`: 34 Space →
+  layer-1 letters, 48 Polish letters), `python3 measure/chord.py report`.
+  Data: `data/measurements/chord.jsonl`. Several runs on different days.
+  `python3 measure/chord.py seq`: short phrases repeated in blocks
+  (`i w`, `się`, `że`, `Wiem.`, `Źle.`); the user asked for it after
+  the text run (still not fluent on the layout, the text was a struggle).
+- **First data (2026-12-10, 1 drill + 1 text run):** drill chord gaps
+  at most 53 ms (inner), 24 (middle), 38 (palm). Text: Space-first chords
+  median 11 ms, max 89; layer-key-first up to 199 (these work without
+  a chord: OSL#1 then OSL#2). Space → layer key meant in sequence: min
+  178 ms, p10 200. A window around 80-100 ms looks possible *(one
+  run, not fluent yet)*. Shift and the layer key for capitals: pressed
+  together (1-8 ms) in most cases.
+- **Then:** choose the window (above chord skew, below the Space → layer
+  key gap), build the Model 100 firmware with the Chord plugin
+  (`CHORD(OSL(1), Key_Space)` → `OSL(2)`; whether it matches keys by
+  value or position: unchecked), back up the keymap, flash.
+- **Thumb labels (unresolved):** `model100.py` says t1 = innermost at
+  matrix (3,8). The keymap and the user say Space at (0,8) is innermost,
+  so t4 is the inner edge. Check before modelling thumbs.
+
 ## Next steps
 
 1. **Get the user's feedback on the cost map** (not seen yet; the user

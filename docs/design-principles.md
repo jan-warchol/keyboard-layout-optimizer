@@ -472,3 +472,24 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
   now also works from one-handed mode (right palm key), digits and arrows
   included; before, the one-handed layer above it covered its right half
   *(from the layer order, not checked on the keyboard)*.
+- **2026-12-10, one-shot keys no longer stick** (user: after weeks of
+  use, the main problem is a modifier turning sticky without notice,
+  then everything typed comes out wrong). Cause: `oneshot.stickable_keys`
+  was 65535 (all one-shot modifiers and layers stickable) and
+  `oneshot.double_tap_timeout` -1, which means "use `oneshot.timeout`",
+  2500 ms: two taps of the same one-shot key within 2.5 s locked it.
+  Set `oneshot.stickable_keys 0` over the Focus serial port (read back
+  0; Kaleidoscope `OneShot.cpp`: a second tap now cancels the one-shot).
+  Possible follow-up: shorter `oneshot.timeout` (2500 ms), so a stray tap
+  expires sooner *(guess)*.
+- **2026-12-10, thumb chords: measure first** (user): Polish letters
+  should come from the two inner thumb keys pressed together, whichever
+  registers first; now only layer key → Space works. Plan: Kaleidoscope
+  Chord plugin (installed in `~/.arduino15`, not in the stock firmware:
+  needs a custom build), `CHORD(OSL(1), Key_Space)` → `OSL(2)`, its
+  timeout (default 50 ms) delays Space until it runs out or another key
+  comes. The window must be longer than chord skew and shorter than the
+  Space → layer key gap of " w", " u" (very common in Polish). Typing
+  logs can't give the gap: the layer key sends nothing. Test layer 6
+  (`make_chord_layer.py`) + `measure/chord.py`; pairs to measure (user):
+  Space + layer key, layer key + Shift, layer key + palm.
