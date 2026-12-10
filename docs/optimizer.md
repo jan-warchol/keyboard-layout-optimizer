@@ -256,7 +256,8 @@ Findings and problems of the first fitted layouts:
 - First test layout: `optimizer/layouts/2026-11-21-oneshot.json`, written
   into the keymap by `optimizer/export_layout.py` (layers 3 = base, 4 =
   layer 2, 5 = Polish one-shot layer; only the right-hand grid, the rest
-  transparent): `Keyboardio-Model-100_layout_2026-11-21_optimized-test.json`.
+  transparent): `keymap/model100.json` as of 2026-11-21 (commit "Polish
+  one-shot key in the optimizer; first test layout exported to layers 3-5").
   Entry and layer keys are placed by the user.
 - Still open from the review: `.` and `-` on layer 2; `[` `]` split between
   layers; pinky 25%, middle 9% (to be judged by typing).

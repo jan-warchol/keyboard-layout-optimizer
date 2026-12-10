@@ -23,7 +23,11 @@ timed measurements on the real keyboard. Comfort first, speed second.
   (normal typing with Backspace, text `data/typing-test.txt`, raw key
   events + received characters → `data/measurements/typing.jsonl`).
 - `measure/make_measurement_layer.py`: builds the Chrysalis layout with the
-  measurement layer. Root `*.json` files are Chrysalis exports.
+  measurement layer.
+- `keymap/model100.json`: the keymap on the keyboard (Chrysalis export).
+  One file: overwrite it with each new download, so its git log is the
+  layout history (`git log -p -- keymap/model100.json`; earlier test
+  keymaps are older versions of it).
 - `data/measurements/trials.jsonl`: raw trials, append-only, one JSON per
   trial; `presses` = [pos, t_down, t_up, index], index -1 = wrong key,
   -2 = held modifier (layer-key stand-in).

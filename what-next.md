@@ -10,7 +10,8 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
 ## State
 
 - **Second test layout** (2026-11-22) is on layers 3-5 of
-  `Keyboardio-Model-100_layout_2026-11-22_optimized-test-2.json`
+  `keymap/model100.json` as of commit "Fit far scissors and index c1 +
+  ring; second test layout"
   (`optimizer/layouts/2026-11-22-oneshot.json`, 245.5 ms/char; the first
   scores 277.4 under the same model). Made from the 2026-11-21 test file
   with `export_layout.py --replace`: none of the saved files has the
@@ -23,13 +24,13 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
 - **Current layout** (2026-11-25): the second test layout with the
   user's hand edits (`w` to layer 2, `v` in its place; decision log),
   `optimizer/layouts/2026-11-25-oneshot.json`, from
-  `Chrysalis_Keyboardio-Model-100_layout_2026-11-25_12-54-27.json`.
+  `keymap/model100.json` as of 2026-11-25.
   Typing runs: `--layout opt-2026-11-25`.
 - **Cost visualization** (asked 2026-11-22): https://claude.ai/artifact/VbeKkTnEtAXju5UxtdRp26
   (private), from `uv run optimizer/cost_view.py` → `analysis/cost-view.html`.
   Not reviewed by the user yet: next step 1.
 - **First test layout** (Polish one-shot key, 2026-11-21) is on layers 3-5
-  of `Keyboardio-Model-100_layout_2026-11-21_optimized-test.json`
+  of `keymap/model100.json` as of commit "Polish one-shot key in the optimizer"
   (saved as `optimizer/layouts/2026-11-21-oneshot.json`; export with
   `optimizer/export_layout.py`). The user placed the layer keys. Verdict
   after one typing run: much better than both earlier attempts, flows,
@@ -108,15 +109,19 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
    to physical keys via the layout file (layer keys and one-shot send
    nothing; infer them from the next character).
 
-## Current layout (2026-11-27)
+## Current layout (2026-11-27, edited 2026-12-10)
 
-`Chrysalis_Keyboardio-Model-100_layout_2026-11-27_14-22-55.json`
-(export from the keyboard): the 2026-11-25 layout with the Polish
+`keymap/model100.json` as of 2026-11-27 (export from the keyboard;
+the 2026-12-10 version is below): the 2026-11-25 layout with the Polish
 one-shot on the thumbs (OSL#4, then the Space thumb key = OSL#5 on layer
 2), `l` on r2c6, `g` on r1c5, `-_` on r1c6 (and r0c4), `ź` on r2c4 and
 r3c4 of the Polish layer. Reasons in the decision log. Not in
 `optimizer/layouts` format yet: the optimizer can't place ℙ on a thumb or
 a Polish letter off its Latin key (scored by a scratch script).
+
+2026-12-10 (`keymap/model100.json`, current): the user's minor edits on
+layer 3: Play/pause on r0c1, `-_` only on r1c6 (off r0c4), `/` on r3c6
+without the layer-5 hold. Decision log.
 
 - **Ideas (user, later):**
   - Bigram matrix (corpus report) with Space and Enter as rows and

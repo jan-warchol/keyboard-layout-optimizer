@@ -313,8 +313,8 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
     Latin letter): frees the 9 layer-2 cells and puts every Polish letter
     exactly on its Latin letter, for one extra finger tap per Polish
     letter (1.7% of characters). The user wants to try it.
-  - Keymap reorganized for trying layouts (`Keyboardio-Model-100_layout_
-    2026-11-21_reorganized.json`): 0 base, 1 rAlt, 2 fun, 3-5 free,
+  - Keymap reorganized for trying layouts (`keymap/model100.json` as of
+    2026-11-21, commit "Reorganized keymap ..."): 0 base, 1 rAlt, 2 fun, 3-5 free,
     6-7 the current two-layer layout (former 4-5); the measurement layer,
     the number pad and the all-letters experiment are gone. measure.py
     identifies keys by key code, so it works on layer 6 as it did on 4.
@@ -430,8 +430,8 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
   `g` → r2c6 251.20; `l` → r2c6 252.25; `l` → r2c6 + `g` → r1c5 250.89,
   all within model error. `l` on r2c6 collides with `ż` (layer 5, on
   `x`'s key). `g`'s 3.3% is mostly the `g` git alias after Enter
-  (`\ng ` 1.8% of trigrams). Chrysalis file:
-  `Chrysalis_Keyboardio-Model-100_layout_2026-11-27_14-22-55.json`.
+  (`\ng ` 1.8% of trigrams). Chrysalis file: `keymap/model100.json`
+  as of 2026-11-27.
 - **2026-11-27, `l` to r2c6, `g` to r1c5** (user chose option C of the
   entry above): `l` on the home row makes `ł` (frequent in Polish) much
   easier.
@@ -459,3 +459,6 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
   `pl-thumb-2026-11-27`, 221 s, 51 Backspaces): more comfortable than the
   2026-11-25 layout on the test text, by how much not yet clear; a step
   in the right direction.
+- **2026-12-10, minor hand edits** (user; reasons not recorded), on
+  layer 3: Play/pause on r0c1 (was blocked); `-_` taken off r0c4 (stays
+  on r1c6); `/` on r3c6 is a plain key (was `/` on tap, layer 5 on hold).
