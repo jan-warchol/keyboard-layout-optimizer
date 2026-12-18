@@ -110,8 +110,9 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
   run, not fluent yet)*. Shift and the layer key for capitals: pressed
   together (1-8 ms) in most cases.
 - **Thumb-order firmware (2026-12-10), flashed; seems to work
-  (user, 2026-12-18). In use since the evening of 2026-12-10: logged Space
-  holds drop from ~107 to ~45 ms then, the 50 ms wait:** `firmware/Model100/`
+  (user), flashed only on 2026-12-18 at 21:42 (kernel log: bootloader).
+  From 2026-12-10 17:21 until then the keyboard ran the failed Chord
+  firmware, which also holds Space up to 50 ms:** `firmware/Model100/`
   = the stock Model 100 sketch (Kaleidoscope gd32 core 1.99.9 in
   `~/.arduino15`) + `ThumbOrder` (own plugin): a Space press waits up to
   50 ms; the layer key (OSL(1)) within it is handled first, then Space,

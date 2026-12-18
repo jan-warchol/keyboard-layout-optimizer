@@ -515,7 +515,8 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
 - **2026-12-18, Space -> next letter gap, keep the 50 ms window:** from
   keystats logs (gaps under 1 s). Fluent typing, 2025 (21k spaces):
   median 230 ms, p10 105, p5 82; under 50 ms 1.4%, under 80 4.7%, under
-  100 8.8%. Since the flash (3.9k): logged median 422, p1 126 (the real
+  100 8.8%. With the Chord firmware,
+  2026-12-11 to 18 (3.9k; ThumbOrder flashed 2026-12-18, 21:42): logged median 422, p1 126 (the real
   gaps are up to 50 ms longer, the press is logged late). Any key press
   or Space's release ends the wait, so the order is kept and the next
   letter is not delayed; only the Space itself shows up to 50 ms late.
