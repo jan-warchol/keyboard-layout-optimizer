@@ -493,3 +493,22 @@ has only 14 lines). Raw history overstates what is actually typed, so filter:
   logs can't give the gap: the layer key sends nothing. Test layer 6
   (`make_chord_layer.py`) + `measure/chord.py`; pairs to measure (user):
   Space + layer key, layer key + Shift, layer key + palm.
+- **2026-12-10, chord firmware first, reordering plugin later** (user):
+  try Kaleidoscope's Chord plugin in practice before writing a plugin;
+  the drills can wait (too hard while not fluent). Chord swaps a key
+  pair for one key, so it can't do palm + thumb (the palm's layer would
+  never turn on); a plugin that processes near-simultaneous presses in a
+  fixed order (palm and layer key before the other thumbs) can, and keeps
+  every layer that would be active. Window 50 ms (user: as low as
+  reasonable, better a badly timed chord failing than Space lagging);
+  measured Space-first chords: drill p90 31 ms, text p90 37, max 89.
+  Local copy `ThumbChord`: stock Chord resolves on any key release,
+  which would break Space-first chords typed while the previous letter
+  is still held.
+- **2026-12-10, Chord plugin dropped, own ThumbOrder plugin** (after one
+  flash): with Chord, both chord orders lost the layer key (layer key
+  first: Space + plain letter; Space first: plain letter); each key alone
+  worked. ThumbOrder only fixes the order: a Space that comes first waits
+  up to 50 ms for the layer key, which is then handled first. Nothing is
+  replaced, layer 1 stays active under the Polish layer, and the same
+  mechanism can later put the palm before the thumbs.

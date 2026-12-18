@@ -25,12 +25,16 @@ worked out here from keymap/model100.json.
       type a Polish text normally on the current layout, Polish letters
       with the two inner thumb keys together. The text is dense in
       " w", " u", capital layer-1 letters and Polish letters after Space:
-      the sequences a chord window could swallow. Space + layer key before
-      a letter is read as the chord or as Space + layer-1 letter, whichever
-      matches the text.
-  python3 measure/chord.py seq [--reps 8] [--rounds 2]
-      short phrases typed over and over, one phrase per block (Enter
-      starts it): "i w" (Space, then layer key), "się" (chord after a
+      the sequences a chord window could swallow.
+      type and seq react as the keyboard would with a chord window
+      (--window, default 100 ms): Space waits that long for the layer key
+      (together: the Polish chord), any other key or the end of the window
+      sends it. A Space -> layer key faster than the window comes out as
+      the chord: an error, as it would be on the keyboard.
+  python3 measure/chord.py seq [--rounds 2]
+      short phrases typed over and over as in measure.py's protocol 3
+      (highlighted character always next, streaks of clean cycles, stops
+      when the speed has settled), one phrase per block (Enter starts it): "i w" (Space, then layer key), "się" (chord after a
       letter), "że" (Space, then the chord), "Wiem." (Shift + layer key),
       "Źle." (Shift + chord). Easier than the text while the layout is
       new; the text shows real flow.
@@ -45,11 +49,15 @@ import datetime
 import json
 import os
 import select
+import statistics
 import sys
 import termios
+import time
 import tty
 
-from measure import DATA, EV_KEY, EVENT, Keyboard, screen, strip_escapes, text_view
+from measure import (DATA, EV_KEY, EVENT, MAX_CYCLES, MAX_SPEEDUP, MAX_TYPING_S, PAUSE_MS,
+                     STABLE_N, STREAK, STREAK_WARMUP, WARMUP_CLEAN, Keyboard, counted_cycles,
+                     screen, strip_escapes, text_view)
 from model100 import MATRIX
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -259,91 +267,129 @@ def cmd_drill(args):
 
 # ---------------------------------------------------------------- type
 
-def resolve(lay, rc, pending, shift, palm, expect):
-    """Text typed by a key press at rc after the thumb presses `pending`.
-    Space + layer key read as the chord (Polish layer) or as Space followed
-    by layer 1, whichever gives `expect`; without a match, by order."""
-    nsp = sum(1 for n, _ in pending if n == "space")
-    has_layer = any(n == "layer" for n, _ in pending)
-    if palm:
-        return " " * nsp + (lay.char(rc, [5], shift) or ""), "palm"
-    if has_layer and nsp:
-        chord = " " * (nsp - 1) + (lay.char(rc, [2, 1], shift) or "")
-        seq = " " * nsp + (lay.char(rc, [1], shift) or "")
-        if expect.startswith(chord) and not expect.startswith(seq):
-            return chord, "chord"
-        if expect.startswith(seq):
-            return seq, "seq"
-        last_sp = max(t for n, t in pending if n == "space")
-        first_layer = min(t for n, t in pending if n == "layer")
-        return (chord, "chord") if first_layer < last_sp else (seq, "seq")
-    if has_layer:
-        return " " * nsp + (lay.char(rc, [1], shift) or ""), "layer"
-    return " " * nsp + (lay.char(rc, [], shift) or ""), "plain"
+class Emulator:
+    """The keyboard as it would behave with a chord window, fed with the
+    test layer's key events in order. Space waits up to `window` ms: the
+    layer key within it makes the Polish chord (either order; layer key
+    first works already, OSL#1 then Space = OSL#2). Any other key, or the
+    window running out, sends the Space. The layer key alone is OSL#1,
+    Shift a one-shot, the palm layer 5 while held. Emitted: (char, t),
+    "\\b" for Backspace. One group per non-thumb key press, with the thumb
+    presses before it, for the report."""
+
+    def __init__(self, lay, window):
+        self.lay, self.window = lay, window
+        self.space_t = None             # Space waiting for the window
+        self.osl = 0                    # 0 none, 1 layer 1, 2 Polish
+        self.shift_tap = False
+        self.held = set()
+        self.thumbs, self.spaces = [], 0
+        self.groups = []
+
+    def deadline(self):
+        return None if self.space_t is None else self.space_t + self.window
+
+    def flush(self):
+        if self.space_t is None:
+            return []
+        t, self.space_t = self.space_t, None
+        self.spaces += 1
+        return [(" ", t)]
+
+    def event(self, rc, down, t):
+        name = thumb(rc)
+        if name:
+            (self.held.add if down else self.held.discard)(name)
+            if not down:
+                return []
+            self.thumbs.append([name, t])
+            if name == "space":
+                if self.osl == 1:               # Space on layer 1 = OSL#2
+                    self.osl = 2
+                    return []
+                out = self.flush()
+                self.space_t = t
+                return out
+            if name == "layer" and self.space_t is not None and t - self.space_t <= self.window:
+                self.space_t, self.osl = None, 2   # Space first, within the window
+                return []
+            out = self.flush()
+            if name == "layer" and self.osl == 0:
+                self.osl = 1
+            self.shift_tap |= name == "shift"
+            return out
+        if not down:
+            return []
+        out = self.flush()
+        code = self.lay.km[TEST_LAYER][rc[0] * 16 + rc[1]]
+        shift = self.shift_tap or "shift" in self.held
+        if code == 42:
+            ch, kind = "\b", "backspace"
+        elif "palm" in self.held:
+            ch, kind = self.lay.char(rc, [5], shift), "palm"
+        elif self.osl == 2:
+            ch, kind = self.lay.char(rc, [2, 1], shift), "chord"
+        elif self.osl == 1:
+            ch, kind = self.lay.char(rc, [1], shift), "seq" if self.spaces else "layer"
+        else:
+            ch, kind = self.lay.char(rc, [], shift), "plain"
+        ch = ch or "?"
+        self.groups.append({"t": t, "rc": list(rc), "thumbs": self.thumbs,
+                            "text": " " * self.spaces + ch, "kind": kind})
+        self.thumbs, self.spaces, self.osl, self.shift_tap = [], 0, 0, False
+        return out + [(ch, t)]
 
 
-def type_text(kb, lay, target, header, keys):
-    """Type `target` (Backspace corrects); returns typed text, one group per
-    non-thumb key press (with the thumb presses before it) and Backspaces.
-    Ctrl-C raises KeyboardInterrupt; partial results are in the exception's
-    `partial` attribute."""
-    typed, groups, backspaces = "", [], 0
-    pending, held, shift_tap = [], set(), False
+def emulated_events(kb, lay, emu, keys):
+    """Characters (char, t) as the emulated keyboard sends them; waits for
+    key events or the end of the chord window."""
+    while True:
+        dl = emu.deadline()
+        timeout = None if dl is None else max(0.0, dl - time.time() * 1000) / 1000
+        got = False
+        for ev in read_keys(kb, kb.fds + [sys.stdin.fileno()], timeout):
+            if ev == "quit":
+                raise KeyboardInterrupt
+            got = True
+            keys.append(list(ev))
+            code, down, t = ev
+            rc = lay.pos.get(code)
+            if rc is not None:
+                yield from emu.event(rc, down, t)
+        if not got and dl is not None and time.time() * 1000 >= dl:
+            yield from emu.flush()
+        yield None                              # a chance to redraw
 
-    def preview():
-        """Spaces pressed since the last letter, shown at once: all of them,
-        less the one a Space + layer key chord takes when the text doesn't
-        have that many spaces here."""
-        nsp = sum(1 for n, _ in pending if n == "space")
-        rest = target[len(typed):] if target.startswith(typed) else ""
-        lead = len(rest) - len(rest.lstrip(" "))
-        if nsp > lead and any(n == "layer" for n, _ in pending):
-            nsp -= 1
-        return " " * nsp
+
+def type_text(kb, lay, target, header, keys, window):
+    """Type `target` (Backspace corrects) on the emulated keyboard; returns
+    typed text, groups and Backspaces. Ctrl-C raises KeyboardInterrupt with
+    the partial results in its `partial` attribute."""
+    typed, backspaces = "", 0
+    emu = Emulator(lay, window)
 
     def show():
-        screen(header, "", text_view(target, typed + preview()), "", f"   backspaces: {backspaces}")
+        screen(header, "", text_view(target, typed), "", f"   backspaces: {backspaces}")
     show()
     try:
-        while typed != target:
-            for ev in read_keys(kb, kb.fds + [sys.stdin.fileno()]):
-                if ev == "quit":
-                    raise KeyboardInterrupt
-                keys.append(list(ev))
-                code, down, t = ev
-                rc = lay.pos.get(code)
-                if rc is None:
-                    continue
-                name = thumb(rc)
-                if name:
-                    (held.add if down else held.discard)(name)
-                    if down:
-                        pending.append((name, t))
-                        shift_tap |= name == "shift"
-                        show()
-                    continue
-                if not down:
-                    continue
-                hid = lay.km[TEST_LAYER][rc[0] * 16 + rc[1]]
-                nsp = sum(1 for n, _ in pending if n == "space")
-                if hid == 42:                           # Backspace
-                    typed += " " * nsp
-                    typed, backspaces = typed[:-1], backspaces + 1
-                    text, kind = "\b", "backspace"
-                else:
-                    expect = target[len(typed):] if target.startswith(typed) else ""
-                    text, kind = resolve(lay, rc, pending, shift_tap or "shift" in held,
-                                         "palm" in held, expect)
-                    typed += text
-                groups.append({"t": t, "rc": list(rc), "thumbs": [list(p) for p in pending],
-                               "text": text, "kind": kind,
-                               "ok": text != "\b" and typed == target[:len(typed)]})
-                pending, shift_tap = [], False
-                show()
+        for out in emulated_events(kb, lay, emu, keys):
+            if out is None:
+                continue
+            ch, t = out
+            if ch == "\b":
+                typed, backspaces = typed[:-1], backspaces + 1
+            else:
+                typed += ch
+            if emu.groups and emu.groups[-1]["t"] == t:
+                g = emu.groups[-1]
+                g["ok"] = ch != "\b" and typed == target[:len(typed)]
+            show()
+            if typed == target:
+                break
     except KeyboardInterrupt as e:
-        e.partial = (typed, groups, backspaces)
+        e.partial = (typed, emu.groups, backspaces)
         raise
-    return typed, groups, backspaces
+    return typed, emu.groups, backspaces
 
 
 def cmd_type(args):
@@ -355,19 +401,19 @@ def cmd_type(args):
               "  ·  Ctrl-C quits")
     with Terminal():
         try:
-            typed, groups, backspaces = type_text(kb, lay, target, header, keys)
+            typed, groups, backspaces = type_text(kb, lay, target, header, keys, args.window)
             status = "done"
         except KeyboardInterrupt as e:
             typed, groups, backspaces = e.partial if hasattr(e, "partial") else ("", [], 0)
     if groups:
-        save({"kind": "type", "status": status, "text": target, "typed": typed,
+        save({"kind": "type", "status": status, "window": args.window, "text": target, "typed": typed,
               "backspaces": backspaces, "groups": groups, "keys": keys})
         print(f"\r\n{status}: {len(typed)} chars, {backspaces} backspaces -> {os.path.relpath(OUT)}\r")
         report_type(groups, "Text typing")
 
 
-# Short phrases, each typed `reps` times in a row (Space between): the
-# moves a chord window could get wrong, without a long text to read.
+# Short phrases typed over and over (protocol 3 of measure.py): the moves
+# a chord window could get wrong, without a long text to read.
 SEQ_ITEMS = [
     ("i w", "Space, then layer key + w: the gap the window must stay below"),
     ("się", "Polish letter inside a word: chord after a letter"),
@@ -377,13 +423,95 @@ SEQ_ITEMS = [
 ]
 
 
+def seq_trial(kb, lay, phrase, header, keys, window):
+    """Type `phrase` + Space cyclically on the emulated keyboard until the
+    speed has settled, as in measure.py's protocol 3: the highlighted
+    character is always the next one, a wrong character counts as an error
+    and the highlight stays; only streaks of clean cycles count. Returns
+    (slots, groups, info); slots = [char, t, None, index], index -1 = wrong."""
+    cyc = phrase + " "
+    k = len(cyc)
+    slots = []
+    nxt, lost, errors = 0, False, 0
+    emu = Emulator(lay, window)
+    info = {"cycles": 0, "warmup_cycles": 0, "stable": False}
+    per_line = max(1, 60 // (k + 3))
+
+    def typing_s():
+        downs = [s[1] for s in slots]
+        return sum(d for d in (b - a for a, b in zip(downs, downs[1:])) if d <= PAUSE_MS) / 1000
+
+    def progress():
+        cy = counted_cycles(slots, k)[WARMUP_CLEAN:]
+        win = cy[-STABLE_N:]
+        if win:
+            info["warmup_cycles"], info["cycles"] = win[0][0], win[-1][0] + 1
+        if len(win) == STABLE_N:
+            h = STABLE_N // 2
+            first = statistics.median(ms for _, ms in win[:h])
+            second = statistics.median(ms for _, ms in win[h:])
+            if second >= first * (1 - MAX_SPEEDUP):
+                info["stable"] = True
+                return True
+        return False
+
+    def show(msg=""):
+        typed_ok = {s[3] for s in slots if s[3] >= 0}
+        row = nxt // (per_line * k)
+        lines = []
+        for r in range(max(0, row - 2), row + 3):
+            cells = []
+            for i in range(r * per_line * k, (r + 1) * per_line * k):
+                ch = cyc[i % k]
+                text = "␣" if ch == " " else ch
+                if i == nxt:
+                    text = f"\x1b[1;97;{41 if lost else 44}m{text}\x1b[0m"
+                elif i < nxt:
+                    text = f"\x1b[2;32m{text}\x1b[0m" if i in typed_ok else "\x1b[1;31mx\x1b[0m"
+                cells.append(text + ("  " if i % k == k - 1 else ""))
+            lines.append("   " + "".join(cells).rstrip())
+        n_clean = len(counted_cycles(slots, k))
+        state = (f"warm-up {n_clean}/{WARMUP_CLEAN}" if n_clean < WARMUP_CLEAN
+                 else f"measuring {min(n_clean - WARMUP_CLEAN, STABLE_N)}/{STABLE_N}")
+        armed = {1: "   layer 1 armed", 2: "   Polish armed"}.get(emu.osl, "")
+        screen(header, "", *lines, "",
+               f"   counted cycles: {n_clean}   ·   {state}   ·   errors: {errors}", armed, msg)
+
+    show("   start whenever ready; the highlighted character is always the next one")
+    msg = ""
+    for out in emulated_events(kb, lay, emu, keys):
+        if out is None:
+            show(msg)
+            continue
+        ch, t = out
+        if ch == "\b":
+            continue                            # Backspace: ignored, the highlight stays
+        ok = ch == cyc[nxt % k]
+        if ok:
+            slots.append([ch, t, None, nxt])
+            nxt += 1
+            lost, msg = False, ""
+        else:
+            slots.append([ch, t, None, -1])
+            errors += not lost
+            lost = True
+            msg = ("   \x1b[31mwrong\x1b[0m: got " + repr(ch) + ", expected " + repr(cyc[nxt % k])
+                   + " - type the highlighted character")
+        if emu.groups and emu.groups[-1]["t"] == t:
+            emu.groups[-1]["ok"] = ok
+        if (ok and progress()) or nxt // k >= MAX_CYCLES or typing_s() >= MAX_TYPING_S:
+            show(msg)
+            info["errors"] = errors
+            return slots, emu.groups, info
+
+
 def cmd_seq(args):
-    """Blocks: one phrase, `reps` times in a row; all phrases in order,
-    `rounds` times."""
+    """Blocks: one phrase typed over and over until the speed settles; all
+    phrases in order, `rounds` times."""
     lay, kb = Layout(), Keyboard()
     blocks = [item for _ in range(args.rounds) for item in SEQ_ITEMS]
     keys, done, status = [], [], "aborted"
-    header = ("Chord sequence drill  ·  type the phrase over and over, Backspace corrects\n"
+    header = ("Chord sequence drill  ·  type the phrase over and over\n"
               "   (chord test layer: left `5` key)  ·  Ctrl-C quits, finished blocks are saved")
 
     def plan(bi):
@@ -397,23 +525,33 @@ def cmd_seq(args):
         try:
             for bi, (phrase, why) in enumerate(blocks):
                 screen(header, "", plan(bi), "",
-                       f"   Next: \x1b[1m{phrase}\x1b[0m, {args.reps} times.  Press Enter to start.")
+                       f"   Next: \x1b[1m{phrase}\x1b[0m until the speed settles.  Press Enter to start.")
                 while True:
                     _, rc, _ = wait_thumbs_then_key(kb, lay, keys)
                     if lay.km[TEST_LAYER][rc[0] * 16 + rc[1]] == 40:
                         break
-                target = " ".join([phrase] * args.reps)
-                typed, groups, backspaces = type_text(
-                    kb, lay, target, header + f"\n\n   Block {bi + 1} of {len(blocks)}: {why}", keys)
-                done.append({"phrase": phrase, "target": target, "typed": typed,
-                             "backspaces": backspaces, "groups": groups})
+                slots, groups, info = seq_trial(
+                    kb, lay, phrase, header + f"\n\n   Block {bi + 1} of {len(blocks)}: {phrase}  ·  {why}", keys,
+                    args.window)
+                done.append({"phrase": phrase, "slots": slots, "groups": groups, **info})
             status = "done"
         except KeyboardInterrupt:
             pass
     if done:
-        save({"kind": "seq", "status": status, "reps": args.reps, "blocks": done, "keys": keys})
+        save({"kind": "seq", "status": status, "window": args.window, "protocol": 3, "streak": [STREAK, STREAK_WARMUP],
+              "blocks": done, "keys": keys})
         print(f"\r\n{status}: {len(done)} blocks -> {os.path.relpath(OUT)}\r")
-        report_type([g for b in done for g in b["groups"]], "Sequence drill")
+        report_seq(done)
+
+
+def report_seq(blocks):
+    print("\r\nSequence drill, cycle time (median of counted cycles):\r")
+    for phrase, _ in SEQ_ITEMS:
+        ms = [m for b in blocks if b["phrase"] == phrase and "slots" in b
+              for c, m in counted_cycles(b["slots"], len(phrase) + 1)[WARMUP_CLEAN:]]
+        if ms:
+            print(f"  {phrase:<6} {statistics.median(ms):5.0f} ms  ({len(ms)} cycles)\r")
+    report_type([g for b in blocks for g in b["groups"]], "Sequence drill")
 
 
 # ---------------------------------------------------------------- report
@@ -483,8 +621,9 @@ def cmd_report(args):
     runs = [json.loads(l) for l in open(OUT)]
     report_drill([t for r in runs if r["kind"] == "drill" for t in r["trials"] if t["ok"]])
     report_type([g for r in runs if r["kind"] == "type" for g in r["groups"]], "Text typing")
-    report_type([g for r in runs if r["kind"] == "seq" for b in r["blocks"] for g in b["groups"]],
-                "Sequence drill")
+    seq = [b for r in runs if r["kind"] == "seq" for b in r["blocks"]]
+    if seq:
+        report_seq(seq)
 
 
 def main():
@@ -496,8 +635,10 @@ def main():
     t = sub.add_parser("type")
     t.add_argument("--text", default=TEXT_DEFAULT)
     q = sub.add_parser("seq")
-    q.add_argument("--reps", type=int, default=8, help="phrase repeats per block")
     q.add_argument("--rounds", type=int, default=2, help="times through the phrases")
+    for p in (t, q):
+        p.add_argument("--window", type=float, default=100,
+                       help="chord window in ms: Space waits this long for the layer key")
     sub.add_parser("report")
     args = ap.parse_args()
     {"drill": cmd_drill, "type": cmd_type, "seq": cmd_seq, "report": cmd_report}[args.cmd](args)

@@ -97,6 +97,11 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
   `python3 measure/chord.py seq`: short phrases repeated in blocks
   (`i w`, `się`, `że`, `Wiem.`, `Źle.`); the user asked for it after
   the text run (still not fluent on the layout, the text was a struggle).
+  Protocol 3 of measure.py (streaks, stops when settled). `type` and
+  `seq` emulate the keyboard with a chord window (`--window`, 100 ms):
+  Space shows within the window, never later (the user: a display that
+  waited for the next key to decide was confusing). Runs record the
+  window; a Space -> layer key faster than it counts as an error.
 - **First data (2026-12-10, 1 drill + 1 text run):** drill chord gaps
   at most 53 ms (inner), 24 (middle), 38 (palm). Text: Space-first chords
   median 11 ms, max 89; layer-key-first up to 199 (these work without
@@ -104,10 +109,28 @@ reasons in [docs/design-principles.md](docs/design-principles.md) (decision log)
   178 ms, p10 200. A window around 80-100 ms looks possible *(one
   run, not fluent yet)*. Shift and the layer key for capitals: pressed
   together (1-8 ms) in most cases.
-- **Then:** choose the window (above chord skew, below the Space → layer
-  key gap), build the Model 100 firmware with the Chord plugin
-  (`CHORD(OSL(1), Key_Space)` → `OSL(2)`; whether it matches keys by
-  value or position: unchecked), back up the keymap, flash.
+- **Thumb-order firmware (2026-12-10), flashed; seems to work
+  (user, 2026-12-18, first impression):** `firmware/Model100/`
+  = the stock Model 100 sketch (Kaleidoscope gd32 core 1.99.9 in
+  `~/.arduino15`) + `ThumbOrder` (own plugin): a Space press waits up to
+  50 ms; the layer key (OSL(1)) within it is handled first, then Space,
+  looked up again (= OSL(2) on layer 1, what layer key -> Space does
+  anyway). Other key presses, Space's release or the window's end send
+  Space first. Nothing replaced, so one-shots and layers work as without
+  it. First try was Kaleidoscope's Chord plugin (local copy, release fix):
+  flashed, both chord orders lost the layer key (capture: layer key first
+  gave Space + `a`, Space first gave only `a`; alone and with a pause they
+  worked). Cause not found; Chord replaces the two keys with OSL(2) at one
+  address, which may not fit OneShot's per-address state. Dropped.
+  Build: `arduino --verify --board keyboardio:gd32:keyboardio_model_100
+  --pref build.path=DIR firmware/Model100/Model100.ino` (Arduino IDE
+  1.8.19), binary in `firmware/build/` (ignored by git), flash with
+  Chrysalis (custom firmware). Flashing kept the keymap and settings
+  (checked after the Chord flash). Backup of the whole settings memory:
+  `firmware/backup/eeprom-2026-12-10.txt` (Focus `eeprom.contents`).
+  Caveat: OneShot's hold timeout (250 ms) applies as before: thumbs held
+  longer turn the one-shot into a hold. Palm + thumb: same plugin, later.
+  The drills can wait (user: too hard for now).
 - **Thumb labels (unresolved):** `model100.py` says t1 = innermost at
   matrix (3,8). The keymap and the user say Space at (0,8) is innermost,
   so t4 is the inner edge. Check before modelling thumbs.
